@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Typewriter Typer",
+  "version": "1.0.0",
+  "description": "Select text and type it character by character into any input field — simulates real keyboard typing instead of pasting",
+  "permissions": ["contextMenus", "activeTab", "storage"],
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["style.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icons/icon48.png"
+  }
+}

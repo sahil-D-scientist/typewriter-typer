@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 320px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 16px;
+    }
+
+    h1 {
+      font-size: 16px;
+      color: #4fc3f7;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: #aaa;
+      margin-bottom: 4px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 80px;
+      background: #16213e;
+      color: #e0e0e0;
+      border: 1px solid #333;
+      border-radius: 6px;
+      padding: 8px;
+      font-size: 13px;
+      resize: vertical;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #4fc3f7;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: #4fc3f7;
+    }
+
+    .speed-val {
+      font-size: 12px;
+      color: #4fc3f7;
+      min-width: 40px;
+      text-align: right;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    input[type="checkbox"] {
+      accent-color: #4fc3f7;
+    }
+
+    .saved-msg {
+      font-size: 12px;
+      color: #4caf50;
+      opacity: 0;
+      transition: opacity 0.3s;
+      margin-top: 4px;
+    }
+
+    .saved-msg.show {
+      opacity: 1;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #666;
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    .hint kbd {
+      background: #333;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Typewriter Typer</h1>
+
+  <div class="section">
+    <label>Text to type:</label>
+    <textarea id="textInput" placeholder="Enter text here... it auto-saves"></textarea>
+    <div class="saved-msg" id="savedMsg">Saved!</div>
+  </div>
+
+  <div class="section">
+    <label>Typing speed:</label>
+    <div class="row">
+      <span style="font-size:12px">Fast</span>
+      <input type="range" id="speedSlider" min="10" max="300" value="50">
+      <span style="font-size:12px">Slow</span>
+      <span class="speed-val" id="speedVal">50ms</span>
+    </div>
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="randomize" checked>
+      <label for="randomize" style="margin:0;color:#e0e0e0">Natural typing variation</label>
+    </div>
+  </div>
+
+  <div class="hint">
+    <strong>How to use:</strong><br>
+    1. Enter your text above (auto-saves)<br>
+    2. Click on any input field on any page<br>
+    3. Press <kbd>Alt</kbd>+<kbd>T</kbd> to start typing<br>
+    — or —<br>
+    Select text on page &rarr; Right-click &rarr; <em>Typewriter: Type this text</em>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

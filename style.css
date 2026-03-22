@@ -1,0 +1,74 @@
+/* Typing indicator */
+#typewriter-indicator {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  user-select: none;
+}
+
+/* Spinner animation */
+.typewriter-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #4fc3f7;
+  border-radius: 50%;
+  animation: typewriter-spin 0.8s linear infinite;
+}
+
+@keyframes typewriter-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Stop button */
+#typewriter-stop-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #ff6b6b;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 4px;
+}
+
+#typewriter-stop-btn:hover {
+  background: rgba(255, 107, 107, 0.2);
+}
+
+/* Toast notification */
+.typewriter-notification {
+  position: fixed;
+  bottom: 70px;
+  right: 20px;
+  background: #16213e;
+  color: #4fc3f7;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  z-index: 2147483647;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  animation: typewriter-fadein 0.3s ease, typewriter-fadeout 0.3s ease 2.2s forwards;
+}
+
+@keyframes typewriter-fadein {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes typewriter-fadeout {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
